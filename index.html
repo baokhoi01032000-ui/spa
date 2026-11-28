@@ -226,16 +226,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section class="light">
-  <h2 class="section-title">Why Customers Choose Us</h2>
-  <p class="section-desc">A simple, transparent and professional booking experience.</p>
-  <div class="info-grid">
-    <div class="info-box"><h3>Business Information</h3><ul><li>Location: Juffair / Manama, Bahrain</li><li>WhatsApp: +973 3755 6869</li><li>Email: booking@homemassagejuffair.com</li></ul></div>
-    <div class="info-box"><h3>Booking Process</h3><ul><li>Submit form or WhatsApp</li><li>Receive confirmation</li><li>Enjoy the appointment</li></ul></div>
-    <div class="info-box"><h3>Customer Care</h3><ul><li>Clear communication</li><li>Appointment confirmation</li><li>Professional wellness service</li></ul></div>
-  </div>
-</section>
-
-<section class="light">
   <h2 class="section-title">A Clear Booking Process | خطوات حجز واضحة</h2>
   <p class="section-desc">Send a request at any time. We confirm the service, final price, offer eligibility and appointment availability with you before booking.<br><span class="ar">أرسل طلبك في أي وقت. نؤكد معك الخدمة والسعر النهائي وشروط العرض وتوفر الموعد قبل الحجز.</span></p>
   <div class="info-grid">
@@ -344,6 +334,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         gtag_report_conversion("https://wa.me/" + whatsappNumber + "?text=" + text);
       });
     }
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const film = document.getElementById("reviewsFilm");
+    const dotsWrap = document.getElementById("reviewDots");
+    if (!film || !dotsWrap) return;
+    const dots = Array.from(dotsWrap.querySelectorAll("button"));
+    const prev = document.querySelector(".film-arrow.left");
+    const next = document.querySelector(".film-arrow.right");
+    function pageWidth(){return film.clientWidth + 18;}
+    function currentPage(){return Math.round(film.scrollLeft / pageWidth());}
+    function updateDots(index=currentPage()){dots.forEach((dot,i)=>dot.classList.toggle("active",i===index));}
+    function goToPage(index){const max=dots.length-1;const page=Math.max(0,Math.min(index,max));film.scrollTo({left:page*pageWidth(),behavior:"smooth"});updateDots(page);}
+    dots.forEach((dot,i)=>dot.addEventListener("click",()=>goToPage(i)));
+    if(prev) prev.addEventListener("click",()=>goToPage(currentPage()-1));
+    if(next) next.addEventListener("click",()=>goToPage(currentPage()+1));
+    film.addEventListener("scroll",()=>window.requestAnimationFrame(()=>updateDots()));
+    let isDown=false,startX=0,startScroll=0;
+    film.addEventListener("pointerdown",e=>{isDown=true;film.classList.add("dragging");startX=e.pageX;startScroll=film.scrollLeft;film.setPointerCapture(e.pointerId);});
+    film.addEventListener("pointermove",e=>{if(!isDown)return;e.preventDefault();film.scrollLeft=startScroll-(e.pageX-startX);});
+    function stopDrag(){if(!isDown)return;isDown=false;film.classList.remove("dragging");goToPage(currentPage());}
+    film.addEventListener("pointerup",stopDrag);film.addEventListener("pointercancel",stopDrag);film.addEventListener("pointerleave",stopDrag);updateDots(0);
   });
 </script>
 
