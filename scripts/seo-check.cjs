@@ -48,11 +48,11 @@ for (const [file, html] of pages) {
   const oldResult = cp.spawnSync('git',['show','52f7ef98866a7466c30619a95a7dbcf2190ba677:'+file],{cwd:root,encoding:'utf8'});
   if(oldResult.status === 0) {
     const old = oldResult.stdout;
-    const oldScripts = [...old.matchAll(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/g)].map(m=>m[0]);
+    const oldScripts = old.match(/<script[^>]*>[\s\S]*?<\/script>/g) || [];
     for(const script of oldScripts) assert(html.includes(script), file+' changed existing tracking or page script');
-    const oldAssets = [...old.matchAll(/(?:href|src)="(\\/images\\/[^"]+)"/g)].map(m=>m[1]);
+    const oldAssets = [...old.matchAll(/(?:href|src)="(\/images\/[^"]+)"/g)].map(m=>m[1]);
     for(const asset of oldAssets) assert(html.includes('="'+asset+'"'), file+' removed existing image asset '+asset);
-    const oldWhatsApp = [...old.matchAll(/https:\\/\\/wa\\.me\\/[0-9]+(?:\\?[^"']*)?/g)].map(m=>m[0]);
+    const oldWhatsApp = [...old.matchAll(/https:\/\/wa\.me\/[0-9]+(?:\?[^"']*)?/g)].map(m=>m[0]);
     for(const target of oldWhatsApp) assert(html.includes(target), file+' removed existing WhatsApp destination '+target);
   }
 }
