@@ -38,7 +38,7 @@ function gtag_report_conversion(url) {
 }
 
 document.addEventListener("click", function (event) {
-  var link = event.target.closest && event.target.closest('a[href*="wa.me/97337556869"]');
+  var link = event.target.closest && event.target.closest('a[href*="wa.me/97337556869"],a[href^="tel:"]');
   if (link) {
     event.preventDefault();
     gtag_report_conversion(link.href);
@@ -165,6 +165,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="ar" lang="ar">خدمة مساج منزلي وفندقي في الجفير والمنامة على مدار الساعة. تُؤكد مواعيد الجلسات حسب التوفر.</p>
     <p class="ar" lang="ar"><strong class="gold">عرض الحجز الإلكتروني: خصم يصل إلى 20% على الحجوزات المؤهلة.</strong> تواصل معنا عبر واتساب لتأكيد التوفر وتفاصيل العرض.</p>
     <a href="https://wa.me/97337556869" target="_blank" rel="noopener" class="btn">Book on WhatsApp | احجز عبر واتساب</a>
+    <a href="tel:+97337556869" class="btn secondary">Call +973 3755 6869</a>
     <a href="#services" class="btn secondary">View Services</a>
 </section> 
 
@@ -291,6 +292,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>📍 Juffair / Manama, Kingdom of Bahrain</p>
     <p class="ar">📍 الجفير / المنامة، مملكة البحرين</p>
     <p>💬 WhatsApp: <a href="https://wa.me/97337556869" target="_blank" rel="noopener">+973 3755 6869</a></p>
+    <p>📞 Call: <a href="tel:+97337556869">+973 3755 6869</a></p>
     <p>📧 booking@homemassagejuffair.com</p>
     <p>🕒 24/7 booking requests · Massage appointments by confirmed availability</p>
   </div>
